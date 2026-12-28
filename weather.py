@@ -23,7 +23,7 @@ rows = list(zip(
 ))
 
 # 2. טעינה למסד
-with psycopg.connect(f"host=127.0.0.1 port=5433 dbname=air_quality user=air password={os.environ['DB_PASSWORD']}") as conn:
+with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
     with conn.cursor() as cur:
         cur.execute("""
             CREATE TABLE IF NOT EXISTS weather (

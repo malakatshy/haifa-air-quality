@@ -14,7 +14,7 @@ WHERE NOT a.is_forecast
 ORDER BY a.time
 """
 
-with psycopg.connect(f"host=127.0.0.1 port=5433 dbname=air_quality user=air password={os.environ['DB_PASSWORD']}") as conn:
+with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
     cur = conn.execute(query)
     df = pd.DataFrame(cur.fetchall(), columns=[c.name for c in cur.description])
 

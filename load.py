@@ -30,7 +30,7 @@ ON CONFLICT (time) DO UPDATE SET
 columns = ["time", "pm10", "pm2_5", "nitrogen_dioxide", "is_forecast"]
 rows = list(df[columns].itertuples(index=False, name=None))
 
-with psycopg.connect(f"host=127.0.0.1 port=5433 dbname=air_quality user=air password={os.environ['DB_PASSWORD']}") as conn:
+with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
     with conn.cursor() as cur:
         cur.execute(create_table)
         cur.executemany(upsert, rows)
